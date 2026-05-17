@@ -1,0 +1,3607 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perhitungan Manual IT Infra</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1117;
+        --surface: #1a1d27;
+        --surface2: #22263a;
+        --border: #2e3350;
+        --accent: #5b8dee;
+        --accent2: #3ecf8e;
+        --accent3: #f4a23a;
+        --accent4: #e05c6e;
+        --text: #e8eaf6;
+        --text2: #8b93b5;
+        --text3: #555e85;
+        --radius: 12px;
+        --radius-sm: 8px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Sora", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      nav {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        overflow-x: auto;
+      }
+      .nav-btn {
+        background: none;
+        border: none;
+        color: var(--text2);
+        font-family: "Sora", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 1rem 0.75rem;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .nav-btn:hover {
+        color: var(--text);
+      }
+      .nav-btn.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+      .section {
+        display: none;
+        padding: 2rem;
+        max-width: 920px;
+        margin: 0 auto;
+      }
+      .section.active {
+        display: block;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+      }
+      p {
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.75;
+        margin-bottom: 0.75rem;
+      }
+      .subtitle {
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+      .card-blue {
+        border-left: 3px solid var(--accent);
+      }
+      .card-green {
+        border-left: 3px solid var(--accent2);
+      }
+      .card-orange {
+        border-left: 3px solid var(--accent3);
+      }
+      .card-red {
+        border-left: 3px solid var(--accent4);
+      }
+      .card-purple {
+        border-left: 3px solid #9b7fe8;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      @media (max-width: 640px) {
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          padding: 0 0.75rem;
+        }
+        .section {
+          padding: 1rem;
+        }
+      }
+      .stat-card {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.9rem;
+        text-align: center;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.3rem;
+      }
+      .stat-value {
+        font-size: 20px;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .blue {
+        color: var(--accent);
+      }
+      .green {
+        color: var(--accent2);
+      }
+      .orange {
+        color: var(--accent3);
+      }
+      .red {
+        color: var(--accent4);
+      }
+      label {
+        font-size: 12px;
+        color: var(--text2);
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+      input[type="text"],
+      input[type="number"],
+      select {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        padding: 0.55rem 0.8rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--accent);
+      }
+      select option {
+        background: var(--surface);
+      }
+      .btn {
+        background: var(--accent);
+        border: none;
+        border-radius: var(--radius-sm);
+        color: #fff;
+        font-family: "Sora", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 0.55rem 1.2rem;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.1s;
+      }
+      .btn:hover {
+        opacity: 0.85;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn-green {
+        background: var(--accent2);
+        color: #0a1a10;
+      }
+      .btn-orange {
+        background: var(--accent3);
+        color: #1a0e00;
+      }
+      .btn-purple {
+        background: #9b7fe8;
+        color: #fff;
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text2);
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .binary-row {
+        display: flex;
+        gap: 3px;
+        flex-wrap: wrap;
+        margin: 0.6rem 0;
+        align-items: center;
+      }
+      .octet {
+        display: flex;
+        gap: 2px;
+      }
+      .octet-sep {
+        color: var(--text3);
+        font-size: 16px;
+        font-family: monospace;
+        margin: 0 2px;
+        align-self: center;
+      }
+      .bit {
+        width: 26px;
+        height: 26px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+      .bit-1-net {
+        background: var(--accent);
+        color: #fff;
+      }
+      .bit-0-net {
+        background: var(--surface2);
+        color: var(--text3);
+        border: 1px solid var(--border);
+      }
+      .bit-1-host {
+        background: var(--accent2);
+        color: #0a1a10;
+      }
+      .bit-0-host {
+        background: var(--surface2);
+        color: var(--text3);
+        border: 1px solid var(--border);
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 0.75rem 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th {
+        background: var(--surface2);
+        color: var(--text2);
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.55rem 0.75rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      td {
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
+        color: var(--text);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: rgba(91, 141, 238, 0.05);
+      }
+      td.hl {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      td.hl-green {
+        color: var(--accent2);
+      }
+      td.hl-orange {
+        color: var(--accent3);
+      }
+      .result-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.9rem 1.1rem;
+        margin-top: 1rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        line-height: 2;
+      }
+      .result-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.2rem;
+      }
+      .result-key {
+        color: var(--text3);
+      }
+      .result-val {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .result-val.accent {
+        color: var(--accent);
+      }
+      .result-val.green {
+        color: var(--accent2);
+      }
+      .result-val.orange {
+        color: var(--accent3);
+      }
+      .badge {
+        display: inline-block;
+        border-radius: 4px;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .badge-blue {
+        background: rgba(91, 141, 238, 0.15);
+        color: var(--accent);
+      }
+      .badge-green {
+        background: rgba(62, 207, 142, 0.15);
+        color: var(--accent2);
+      }
+      .badge-orange {
+        background: rgba(244, 162, 58, 0.15);
+        color: var(--accent3);
+      }
+      .badge-red {
+        background: rgba(224, 92, 110, 0.15);
+        color: var(--accent4);
+      }
+      .badge-purple {
+        background: rgba(155, 127, 232, 0.15);
+        color: #9b7fe8;
+      }
+      .quiz-option {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.7rem 0.9rem;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .quiz-option:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .quiz-option.correct {
+        border-color: var(--accent2);
+        background: rgba(62, 207, 142, 0.1);
+        color: var(--accent2);
+      }
+      .quiz-option.wrong {
+        border-color: var(--accent4);
+        background: rgba(224, 92, 110, 0.1);
+        color: var(--accent4);
+      }
+      .quiz-option.disabled {
+        pointer-events: none;
+        opacity: 0.6;
+      }
+      .feedback-box {
+        border-radius: var(--radius-sm);
+        padding: 0.7rem 0.9rem;
+        font-size: 12px;
+        margin-top: 0.75rem;
+        display: none;
+      }
+      .feedback-correct {
+        background: rgba(62, 207, 142, 0.1);
+        border: 1px solid var(--accent2);
+        color: var(--accent2);
+        display: block;
+      }
+      .feedback-wrong {
+        background: rgba(224, 92, 110, 0.1);
+        border: 1px solid var(--accent4);
+        color: var(--accent4);
+        display: block;
+      }
+      .progress-bar-wrap {
+        background: var(--surface2);
+        border-radius: 99px;
+        height: 5px;
+        margin: 0.4rem 0 1.25rem;
+      }
+      .progress-bar {
+        height: 5px;
+        border-radius: 99px;
+        background: var(--accent);
+        transition: width 0.4s ease;
+      }
+      .steps {
+        counter-reset: step;
+      }
+      .step-item {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .step-num {
+        flex-shrink: 0;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .step-num.green {
+        background: var(--accent2);
+        color: #0a1a10;
+      }
+      .step-num.orange {
+        background: var(--accent3);
+        color: #1a0e00;
+      }
+      .step-num.purple {
+        background: #9b7fe8;
+      }
+      .step-body {
+        flex: 1;
+        padding-top: 3px;
+      }
+      .step-body p {
+        margin-bottom: 0.3rem;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 1.25rem 0;
+      }
+      .formula-box {
+        background: var(--bg);
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+        padding: 0.65rem 1rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--accent3);
+        margin: 0.6rem 0;
+        text-align: center;
+      }
+      .highlight-row td {
+        background: rgba(91, 141, 238, 0.08) !important;
+        color: var(--accent) !important;
+      }
+      .section-title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.4rem;
+      }
+      .section-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+      }
+      .icon-blue {
+        background: rgba(91, 141, 238, 0.15);
+      }
+      .icon-green {
+        background: rgba(62, 207, 142, 0.15);
+      }
+      .icon-orange {
+        background: rgba(244, 162, 58, 0.15);
+      }
+      .icon-purple {
+        background: rgba(155, 127, 232, 0.15);
+      }
+
+      /* MANUAL PANEL */
+      .manual-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(155, 127, 232, 0.08);
+        border: 1px solid rgba(155, 127, 232, 0.3);
+        border-radius: var(--radius-sm);
+        padding: 0.6rem 1rem;
+        cursor: pointer;
+        margin-bottom: 0.5rem;
+        transition: all 0.2s;
+        width: 100%;
+      }
+      .manual-toggle:hover {
+        background: rgba(155, 127, 232, 0.15);
+      }
+      .manual-toggle-icon {
+        font-size: 16px;
+      }
+      .manual-toggle-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #9b7fe8;
+        flex: 1;
+      }
+      .manual-toggle-arrow {
+        font-size: 12px;
+        color: var(--text3);
+        transition: transform 0.2s;
+      }
+      .manual-toggle-arrow.open {
+        transform: rotate(180deg);
+      }
+      .manual-panel {
+        display: none;
+        background: rgba(155, 127, 232, 0.04);
+        border: 1px solid rgba(155, 127, 232, 0.2);
+        border-radius: var(--radius-sm);
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+      .manual-panel.open {
+        display: block;
+      }
+
+      /* BINARY CONVERTER */
+      .conv-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 500px) {
+        .conv-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .bit-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        border: 2px solid var(--border);
+        background: var(--surface2);
+        color: var(--text2);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .bit-btn.on {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .bit-row {
+        display: flex;
+        gap: 4px;
+        justify-content: center;
+        margin: 0.5rem 0;
+      }
+      .bit-pos {
+        font-size: 10px;
+        color: var(--text3);
+        text-align: center;
+        width: 36px;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .dec-display {
+        font-size: 32px;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+        color: var(--accent);
+        text-align: center;
+        margin: 0.5rem 0;
+      }
+      .op-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        margin: 0.3rem 0;
+        flex-wrap: wrap;
+      }
+      .op-bit {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .op-result {
+        background: var(--accent2);
+        color: #0a1a10;
+      }
+      .op-1 {
+        background: var(--accent);
+        color: #fff;
+      }
+      .op-0 {
+        background: var(--surface2);
+        color: var(--text3);
+        border: 1px solid var(--border);
+      }
+
+      .score-display {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--text3);
+        text-align: right;
+        margin-bottom: 0.75rem;
+      }
+      .score-display span {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .mem-table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .tag-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <button class="nav-btn active" onclick="showSection('s0', this)">
+        Konversi Biner
+      </button>
+      <button class="nav-btn" onclick="showSection('s1', this)">
+        IP & Subnet Mask
+      </button>
+      <button class="nav-btn" onclick="showSection('s2', this)">
+        Subnetting
+      </button>
+      <button class="nav-btn" onclick="showSection('s3', this)">VLSM</button>
+      <button class="nav-btn" onclick="showSection('s4', this)">IPv6</button>
+      <button class="nav-btn" onclick="showSection('s5', this)">VLAN</button>
+      <button class="nav-btn" onclick="showSection('s6', this)">Notes</button>
+    </nav>
+
+    <!-- ===== TAB 0: KONVERSI BINER ===== -->
+    <div class="section active" id="s0">
+      <div class="section-title-row">
+        <div>
+          <h1>Konversi Desimal ↔ Biner</h1>
+        </div>
+      </div>
+
+      <div class="card card-purple" style="margin-top: 1.25rem">
+        <h3>Kenapa perlu biner?</h3>
+        <p>
+          Komputer hanya mengenal angka 0 dan 1. IP address seperti
+          <span style="color: var(--accent); font-family: monospace"
+            >192.168.1.1</span
+          >
+          sebenarnya tersimpan sebagai 32 digit biner. Subnet mask bekerja
+          dengan cara membandingkan bit-bit ini satu per satu.
+          <br />
+          <br />
+          Terminologi
+          <br />
+          IP Address = Alamat lengkap: Jl. Merdeka No. 45
+          <br />
+          Subnet Mask Mask = Aturan yang memberi tahu: mana bagian nama jalan,
+          mana bagian nomor rumah. Contoh: 255.255.255.0 artinya 3 angka pertama
+          = nama jalan, 1 angka terakhir = nomor rumah.
+          <br />
+          Network ID = Nama jalan/kawasan itu sendiri: Jl. Merdeka (semua
+          perangkat di jalan ini berada di "jaringan" yang sama).
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top: 0">
+        <!-- Desimal ke Biner -->
+        <div class="card card-blue">
+          <h3>Desimal → Biner</h3>
+          <p style="margin-bottom: 0.75rem">
+            Ketik angka 0–255, lihat cara baginya:
+          </p>
+          <div
+            style="
+              display: flex;
+              gap: 8px;
+              align-items: center;
+              margin-bottom: 1rem;
+            "
+          >
+            <input
+              type="number"
+              id="dec2bin-input"
+              min="0"
+              max="255"
+              value="192"
+              oninput="calcDec2Bin()"
+              style="max-width: 100px"
+            />
+            <span style="font-size: 18px; color: var(--text3)">=</span>
+            <span
+              id="dec2bin-result"
+              style="
+                font-size: 22px;
+                font-weight: 700;
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                color: var(--accent);
+              "
+              >11000000</span
+            >
+          </div>
+          <div
+            id="dec2bin-steps"
+            style="
+              font-size: 12px;
+              color: var(--text2);
+              line-height: 1.9;
+              font-family: &quot;JetBrains Mono&quot;, monospace;
+            "
+          ></div>
+          <hr />
+          <p style="font-size: 12px; margin-bottom: 0.5rem">
+            <strong style="color: var(--text)">Cara cepat:</strong> Ingat nilai
+            posisi bit dari kiri ke kanan:
+          </p>
+          <div style="display: flex; gap: 4px; flex-wrap: wrap">
+            <div
+              class="stat-card"
+              style="padding: 0.4rem 0.5rem; min-width: 40px"
+            >
+              <div class="stat-label" style="font-size: 9px">2⁷</div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  font-family: monospace;
+                "
+              >
+                128
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              style="padding: 0.4rem 0.5rem; min-width: 40px"
+            >
+              <div class="stat-label" style="font-size: 9px">2⁶</div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  font-family: monospace;
+                "
+              >
+                64
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              style="padding: 0.4rem 0.5rem; min-width: 40px"
+            >
+              <div class="stat-label" style="font-size: 9px">2⁵</div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  font-family: monospace;
+                "
+              >
+                32
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              style="padding: 0.4rem 0.5rem; min-width: 40px"
+            >
+              <div class="stat-label" style="font-size: 9px">2⁴</div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  font-family: monospace;
+                "
+              >
+                16
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              style="padding: 0.4rem 0.5rem; min-width: 40px"
+            >
+              <div class="stat-label" style="font-size: 9px">2³</div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  font-family: monospace;
+                "
+              >
+                8
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              style="padding: 0.4rem 0.5rem; min-width: 40px"
+            >
+              <div class="stat-label" style="font-size: 9px">2²</div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  font-family: monospace;
+                "
+              >
+                4
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              style="padding: 0.4rem 0.5rem; min-width: 40px"
+            >
+              <div class="stat-label" style="font-size: 9px">2¹</div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  font-family: monospace;
+                "
+              >
+                2
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              style="padding: 0.4rem 0.5rem; min-width: 40px"
+            >
+              <div class="stat-label" style="font-size: 9px">2⁰</div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  font-family: monospace;
+                "
+              >
+                1
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biner ke Desimal (klik toggle bit) -->
+        <div class="card card-green">
+          <h3>Biner → Desimal (klik bit!)</h3>
+          <p style="margin-bottom: 0.5rem">
+            Klik kotak bit untuk nyalakan/matikan, nilai desimal otomatis
+            terhitung:
+          </p>
+          <div class="bit-row" id="bin2dec-bits"></div>
+          <div
+            style="
+              display: flex;
+              gap: 3px;
+              justify-content: center;
+              margin-bottom: 0.25rem;
+            "
+            id="bin2dec-pos"
+          ></div>
+          <div class="dec-display" id="bin2dec-result">0</div>
+          <div
+            id="bin2dec-formula"
+            style="
+              font-size: 11px;
+              color: var(--text2);
+              text-align: center;
+              font-family: monospace;
+              line-height: 1.8;
+              min-height: 20px;
+            "
+          ></div>
+          <div
+            style="
+              display: flex;
+              gap: 6px;
+              justify-content: center;
+              margin-top: 0.75rem;
+              flex-wrap: wrap;
+            "
+          >
+            <button
+              class="btn btn-ghost"
+              style="font-size: 11px; padding: 0.35rem 0.7rem"
+              onclick="setBits([1, 1, 0, 0, 0, 0, 0, 0])"
+            >
+              192
+            </button>
+            <button
+              class="btn btn-ghost"
+              style="font-size: 11px; padding: 0.35rem 0.7rem"
+              onclick="setBits([1, 0, 1, 0, 1, 0, 0, 0])"
+            >
+              168
+            </button>
+            <button
+              class="btn btn-ghost"
+              style="font-size: 11px; padding: 0.35rem 0.7rem"
+              onclick="setBits([1, 1, 1, 1, 1, 1, 1, 1])"
+            >
+              255
+            </button>
+            <button
+              class="btn btn-ghost"
+              style="font-size: 11px; padding: 0.35rem 0.7rem"
+              onclick="setBits([0, 0, 0, 0, 0, 0, 0, 0])"
+            >
+              0
+            </button>
+            <button
+              class="btn btn-ghost"
+              style="font-size: 11px; padding: 0.35rem 0.7rem"
+              onclick="setBits([1, 0, 0, 0, 0, 0, 0, 0])"
+            >
+              128
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operasi AND -->
+      <div class="card card-orange">
+        <h3>Operasi AND Biner (Inti dari Subnetting)</h3>
+        <p>
+          Untuk menemukan Network ID, kita lakukan operasi AND antara IP address
+          dan Subnet Mask. Aturan AND:
+          <strong style="color: var(--accent3)">1 AND 1 = 1</strong>, sisanya
+          selalu = 0.
+        </p>
+        <div id="and-demo" style="margin: 1rem 0"></div>
+        <div
+          style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.75rem"
+        >
+          <div>
+            <label>IP Octet</label
+            ><input
+              type="number"
+              id="and-ip"
+              min="0"
+              max="255"
+              value="132"
+              style="width: 90px"
+              oninput="updateAND()"
+            />
+          </div>
+          <div>
+            <label>Mask Octet</label
+            ><input
+              type="number"
+              id="and-mask"
+              min="0"
+              max="255"
+              value="255"
+              style="width: 90px"
+              oninput="updateAND()"
+            />
+          </div>
+          <div style="display: flex; align-items: flex-end">
+            <!-- <button class="btn btn-orange" onclick="updateAND()">
+              Hitung AND
+            </button> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Latihan mengubah IP lengkap -->
+      <div class="card card-blue">
+        <h3>Latihan: Ubah IP Lengkap ke Biner</h3>
+        <p>Ketik IP address, lalu lihat tiap oktet diubah ke biner:</p>
+        <input
+          type="text"
+          id="ipfull-input"
+          value="192.168.123.132"
+          placeholder="x.x.x.x"
+          oninput="calcIPFull()"
+          style="margin-bottom: 1rem"
+        />
+        <div id="ipfull-result"></div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 1: IP & SUBNET MASK ===== -->
+    <div class="section" id="s1">
+      <div class="section-title-row">
+        <div>
+          <h1>IP Address & Subnet Mask</h1>
+        </div>
+      </div>
+
+      <div class="card card-blue" style="margin-top: 1.25rem">
+        <h3>Masukkan IP Address</h3>
+        <div class="grid-2">
+          <div>
+            <label>IP Address</label
+            ><input
+              type="text"
+              id="ip-input"
+              value="192.168.123.132"
+              oninput="updateBinary()"
+            />
+          </div>
+          <div>
+            <label>Subnet Mask / CIDR</label>
+            <select id="mask-select" onchange="updateBinary()">
+              <option value="8">255.0.0.0 /8 — Class A</option>
+              <option value="16">255.255.0.0 /16 — Class B</option>
+              <option value="24" selected>255.255.255.0 /24 — Class C</option>
+              <option value="25">255.255.255.128 /25</option>
+              <option value="26">255.255.255.192 /26</option>
+              <option value="27">255.255.255.224 /27</option>
+              <option value="28">255.255.255.240 /28</option>
+              <option value="29">255.255.255.248 /29</option>
+              <option value="30">255.255.255.252 /30</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Visualisasi Biner</h3>
+        <div style="margin-bottom: 0.5rem">
+          <div
+            style="font-size: 11px; color: var(--text3); margin-bottom: 0.3rem"
+          >
+            IP Address:
+          </div>
+          <div class="binary-row" id="ip-binary"></div>
+        </div>
+        <div>
+          <div
+            style="font-size: 11px; color: var(--text3); margin-bottom: 0.3rem"
+          >
+            Subnet Mask:
+          </div>
+          <div class="binary-row" id="mask-binary"></div>
+        </div>
+        <div
+          style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 0.75rem"
+        >
+          <span class="badge badge-blue">Biru = Network ID</span>
+          <span class="badge badge-green">Hijau = Host ID</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="stat-card">
+          <div class="stat-label">Network ID</div>
+          <div class="stat-value blue" id="result-network">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Broadcast</div>
+          <div class="stat-value orange" id="result-broadcast">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Host Pertama</div>
+          <div class="stat-value green" id="result-first">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Host Terakhir</div>
+          <div class="stat-value green" id="result-last">—</div>
+        </div>
+      </div>
+      <div class="result-box" id="result-detail"></div>
+
+      <!-- CARA MANUAL TAB 1 -->
+      <button class="manual-toggle" onclick="toggleManual('m1')">
+        <span class="manual-toggle-icon"></span>
+        <span class="manual-toggle-label">Cara Menghitung Manual</span>
+        <span class="manual-toggle-arrow" id="arr-m1">▼</span>
+      </button>
+      <div class="manual-panel" id="m1">
+        <h2 style="color: #9b7fe8; margin-bottom: 1rem">
+          Cara Hitung Manual: Network ID, Broadcast & Range Host
+        </h2>
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num purple">1</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Ubah setiap oktet IP ke biner (8 bit).</strong
+                >
+                Bagi angka dengan 128, 64, 32, 16, 8, 4, 2, 1 secara berurutan.
+                Jika angka ≥ nilai posisi → tulis 1 dan kurangi, jika tidak →
+                tulis 0.
+              </p>
+              <div
+                style="
+                  background: var(--bg);
+                  border-radius: 6px;
+                  padding: 0.75rem;
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  line-height: 2;
+                "
+              >
+                Contoh: <span style="color: var(--accent)">192</span><br />
+                192 ÷ 128 = 1 sisa 64 → bit ke-7 =
+                <span style="color: var(--accent)">1</span><br />
+                64 ÷ 64 = 1 sisa 0 &nbsp;→ bit ke-6 =
+                <span style="color: var(--accent)">1</span><br />
+                0 &lt; 32
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→
+                bit ke-5 = <span style="color: var(--text3)">0</span><br />
+                0 &lt; 16, 8, 4, 2, 1 → semua =
+                <span style="color: var(--text3)">0</span><br />
+                Hasil:
+                <span style="color: var(--accent); font-weight: 700"
+                  >11000000</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">2</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Ubah Subnet Mask ke biner.</strong
+                >
+                Subnet mask selalu berupa deretan 1 diikuti deretan 0. Untuk
+                /24: tulis 24 angka 1, lalu 8 angka 0.
+              </p>
+              <div class="formula-box">
+                255.255.255.0 = 11111111.11111111.11111111.00000000
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">3</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Operasi AND bit per bit → hasilnya adalah Network ID.</strong
+                >
+              </p>
+              <div
+                style="
+                  background: var(--bg);
+                  border-radius: 6px;
+                  padding: 0.75rem;
+                  font-family: monospace;
+                  font-size: 12px;
+                  line-height: 2;
+                "
+              >
+                IP:
+                <span style="color: var(--accent)"
+                  >11000000.10101000.01111011.10000100</span
+                ><br />
+                Mask:
+                <span style="color: var(--text2)"
+                  >11111111.11111111.11111111.00000000</span
+                ><br />
+                <span style="color: var(--text3)"
+                  >───────────────────────────────────</span
+                ><br />
+                AND:
+                <span style="color: var(--accent2)"
+                  >11000000.10101000.01111011.00000000</span
+                ><br />
+                =
+                <span style="color: var(--accent2); font-weight: 700"
+                  >192.168.123.0</span
+                >
+                (Network ID)
+              </div>
+              <p style="margin-top: 0.5rem">
+                Cara cepat: oktet yang mask-nya 255 → copy langsung dari IP.
+                Oktet yang mask-nya 0 → hasilnya selalu 0.
+              </p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">4</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Hitung jumlah bit host.</strong
+                >
+                Hitung angka 0 di subnet mask = jumlah bit host.
+              </p>
+              <div class="formula-box">
+                Bit host = 32 − CIDR &nbsp;|&nbsp; Contoh (misal /24): 32 − 24 =
+                8 bit
+                <br />
+                Jumlah host maksimal = 2^(bit host) - 2
+                <br />
+                Contoh: 8 bit host → 2⁸ - 2 = 256 - 2 = 254 host
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">5</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Hitung Broadcast Address.</strong
+                >
+                Ganti semua bit host dengan 1.
+              </p>
+              <div
+                style="
+                  background: var(--bg);
+                  border-radius: 6px;
+                  padding: 0.75rem;
+                  font-family: monospace;
+                  font-size: 12px;
+                  line-height: 1.9;
+                "
+              >
+                Network:
+                <span style="color: var(--accent)">...01111011.00000000</span
+                ><br />
+                Broadcast:
+                <span style="color: var(--accent3)">...01111011.11111111</span>
+                =
+                <span style="color: var(--accent3); font-weight: 700"
+                  >192.168.123.255</span
+                ><br /><br />
+                Atau pakai rumus: Network ID + Block Size − 1<br />
+                Block Size = 2^(32−CIDR) = 2^8 = 256<br />
+                Broadcast = 192.168.123.0 + 256 − 1 =
+                <span style="color: var(--accent3); font-weight: 700"
+                  >192.168.123.255</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">6</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Host pertama & terakhir, jumlah host.</strong
+                >
+              </p>
+              <div class="formula-box">
+                Host pertama = Network ID + 1 &nbsp;|&nbsp; Host terakhir =
+                Broadcast − 1
+              </div>
+              <div class="formula-box">Jumlah host = 2^(bit host) − 2</div>
+              <p>
+                Dikurangi 2 karena: 1 untuk Network ID (tidak boleh dipakai
+                host) dan 1 untuk Broadcast.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            background: rgba(155, 127, 232, 0.06);
+            border: 1px solid rgba(155, 127, 232, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+          "
+        >
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #9b7fe8;
+              margin-bottom: 0.75rem;
+            "
+          >
+            Ringkasan untuk IP 192.168.123.132/24:
+          </div>
+          <div
+            style="
+              font-family: monospace;
+              font-size: 12px;
+              line-height: 2;
+              color: var(--text2);
+            "
+          >
+            Network ID &nbsp;&nbsp;&nbsp;→
+            <span style="color: var(--accent)">192.168.123.0</span><br />
+            Subnet Mask &nbsp;&nbsp;→
+            <span style="color: var(--text)">255.255.255.0</span><br />
+            Host Pertama →
+            <span style="color: var(--accent2)">192.168.123.1</span><br />
+            Host Terakhir →
+            <span style="color: var(--accent2)">192.168.123.254</span><br />
+            Broadcast &nbsp;&nbsp;&nbsp;→
+            <span style="color: var(--accent3)">192.168.123.255</span><br />
+            Jumlah Host &nbsp;&nbsp;→
+            <span style="color: var(--accent2)">254 host</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 2: KALKULATOR SUBNET ===== -->
+    <div class="section" id="s2">
+      <div class="section-title-row">
+        <div>
+          <h1>Subnetting</h1>
+          <p class="subtitle">
+            Bagi satu network menjadi banyak subnet mis. kamu punya satu gedung
+            apartemen besar (satu network) dengan address: 192.168.1.0/24 (bisa
+            menampung 254 penghuni) Masalah: Terlalu padat, sulit dikelola,
+            boros bandwidth. Solusinya adalah dengan subnetting yaitu gedung itu
+            dipecah jadi 4 gedung kecil: Gedung A: 192.168.1.0/26 (62 penghuni)
+            Gedung B: 192.168.1.64/26 (62 penghuni) Gedung C: 192.168.1.128/26
+            (62 penghuni) Gedung D: 192.168.1.192/26 (62 penghuni)
+          </p>
+        </div>
+      </div>
+
+      <div class="card card-orange" style="margin-top: 1.25rem">
+        <h3>Input Network</h3>
+        <div class="grid-2">
+          <div>
+            <label>Network Address</label
+            ><input type="text" id="net-input" value="192.168.89.0" />
+          </div>
+          <div>
+            <label>CIDR Awal</label>
+            <select id="orig-cidr">
+              <option value="8">/8 — Class A</option>
+              <option value="16">/16 — Class B</option>
+              <option value="24" selected>/24 — Class C</option>
+            </select>
+          </div>
+          <div>
+            <label>Jumlah Subnet</label>
+            <select id="num-subnets">
+              <option value="2">2 subnet</option>
+              <option value="4">4 subnet</option>
+              <option value="8">8 subnet</option>
+              <option value="16">16 subnet</option>
+              <option value="32">32 subnet</option>
+              <option value="64">64 subnet</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: flex-end">
+            <button
+              class="btn btn-orange"
+              style="width: 100%"
+              onclick="calcSubnets()"
+            >
+              Hitung Subnet →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="subnet-result" style="display: none">
+        <div class="card">
+          <h3>Langkah Perhitungan</h3>
+          <div id="subnet-steps" class="steps"></div>
+        </div>
+        <div class="card">
+          <h3>Daftar Subnet</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Network ID</th>
+                  <th>CIDR</th>
+                  <th>Host Pertama</th>
+                  <th>Host Terakhir</th>
+                  <th>Broadcast</th>
+                  <th>Jml Host</th>
+                </tr>
+              </thead>
+              <tbody id="subnet-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARA MANUAL TAB 2 -->
+      <button class="manual-toggle" onclick="toggleManual('m2')">
+        <span class="manual-toggle-icon"></span>
+        <span class="manual-toggle-label"
+          >Cara Menghitung Manual Subnetting</span
+        >
+        <span class="manual-toggle-arrow" id="arr-m2">▼</span>
+      </button>
+      <div class="manual-panel" id="m2">
+        <h2 style="color: #9b7fe8; margin-bottom: 1rem">
+          Cara Manual Membagi Network Menjadi Subnet
+        </h2>
+        <p>
+          Contoh: Network
+          <span style="color: var(--accent); font-family: monospace"
+            >192.168.89.0/24</span
+          >
+          dibagi menjadi <strong style="color: var(--text)">4 subnet</strong>.
+        </p>
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num purple">1</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Hitung bit yang perlu dipinjam.</strong
+                >
+                Kita butuh 4 subnet, cari pangkat 2 yang memenuhi: 2¹=2, 2²=4 ✓
+                → pinjam <strong style="color: var(--accent3)">2 bit</strong>.
+              </p>
+              <div class="formula-box">
+                Bit dipinjam = log₂(jumlah subnet) → log₂(4) = 2
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">2</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Hitung CIDR baru dan Subnet Mask baru.</strong
+                >
+              </p>
+              <div class="formula-box">CIDR baru = /24 + 2 = /26</div>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2;
+                "
+              >
+                Mask lama /24: 11111111.11111111.11111111.<span
+                  style="color: var(--text3)"
+                  >00000000</span
+                ><br />
+                Mask baru /26: 11111111.11111111.11111111.<span
+                  style="color: var(--accent3)"
+                  >11</span
+                ><span style="color: var(--text3)">000000</span><br />
+                =
+                <span style="color: var(--accent); font-weight: 700"
+                  >255.255.255.192</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">3</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Hitung Block Size (increment antar subnet).</strong
+                >
+              </p>
+              <div class="formula-box">
+                Block Size = 2^(32 − CIDR baru) = 2^(32−26) = 2^6 = 64
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">4</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Daftarkan semua subnet.</strong
+                >
+                Mulai dari Network asal, tambahkan Block Size untuk setiap
+                subnet berikutnya:
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.2;
+                "
+              >
+                Subnet 1:
+                <span style="color: var(--accent)">192.168.89.0</span>/26
+                &nbsp;&nbsp;→ host .1 s/d .62 &nbsp;| broadcast .63<br />
+                Subnet 2:
+                <span style="color: var(--accent)">192.168.89.64</span>/26
+                &nbsp;→ host .65 s/d .126 | broadcast .127<br />
+                Subnet 3:
+                <span style="color: var(--accent)">192.168.89.128</span>/26 →
+                host .129 s/d .190 | broadcast .191<br />
+                Subnet 4:
+                <span style="color: var(--accent)">192.168.89.192</span>/26 →
+                host .193 s/d .254 | broadcast .255
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">5</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Hitung jumlah host per subnet.</strong
+                >
+              </p>
+              <div class="formula-box">
+                Jumlah host = 2^(32 − 26) − 2 = 64 − 2 = 62 host/subnet
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            background: rgba(155, 127, 232, 0.06);
+            border: 1px solid rgba(155, 127, 232, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+          "
+        >
+          <div
+            style="
+              font-size: 12px;
+              font-weight: 600;
+              color: #9b7fe8;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Trik Cepat:
+          </div>
+          <ul
+            style="
+              font-size: 12px;
+              color: var(--text2);
+              padding-left: 1.2rem;
+              line-height: 2;
+            "
+          >
+            <li>
+              Lihat oktet terakhir subnet mask yang bukan 0 atau 255 — itulah
+              block size-nya. Contoh: mask
+              <span style="color: var(--accent); font-family: monospace"
+                >255.255.255.192</span
+              >
+              → block size = 256 − 192 =
+              <strong style="color: var(--accent3)">64</strong>
+            </li>
+            <li>Broadcast setiap subnet = Network ID berikutnya − 1</li>
+            <li>
+              Host pertama = Network ID + 1, Host terakhir = Broadcast − 1
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card-blue" style="margin-top: 1.25rem">
+        <h3>Formula Ringkas</h3>
+        <div class="formula-box">Bit dipinjam = ⌈log₂(jumlah subnet)⌉</div>
+        <div class="formula-box">CIDR baru = CIDR lama + bit dipinjam</div>
+        <div class="formula-box">Block Size = 2^(32 − CIDR baru)</div>
+        <div class="formula-box">Host per subnet = Block Size − 2</div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 3: VLSM ===== -->
+    <div class="section" id="s3">
+      <div class="section-title-row">
+        <div>
+          <h1>VLSM (Variable Length Subnet Mask)</h1>
+          <p class="subtitle">
+            Masalah: Kalau ada departemen yang cuma butuh 10 host, tetap dikasih
+            62 itu boros.
+          </p>
+        </div>
+      </div>
+
+      <div class="card card-green" style="margin-top: 1.25rem">
+        <h3>Network Utama</h3>
+        <div class="grid-2">
+          <div>
+            <label>Network Address</label
+            ><input type="text" id="vlsm-net" value="192.168.10.0" />
+          </div>
+          <div>
+            <label>CIDR Awal</label>
+            <select id="vlsm-cidr">
+              <option value="24" selected>/24</option>
+              <option value="23">/23</option>
+              <option value="22">/22</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Tambah Departemen</h3>
+        <div id="vlsm-rows">
+          <div class="grid-2 vlsm-row" style="margin-bottom: 0.75rem">
+            <div>
+              <label>Nama</label
+              ><input type="text" class="vlsm-name" value="Sales" />
+            </div>
+            <div>
+              <label>Jumlah Host</label
+              ><input type="number" class="vlsm-hosts" value="120" />
+            </div>
+          </div>
+          <div class="grid-2 vlsm-row" style="margin-bottom: 0.75rem">
+            <div>
+              <label>Nama</label
+              ><input type="text" class="vlsm-name" value="Accounting" />
+            </div>
+            <div>
+              <label>Jumlah Host</label
+              ><input type="number" class="vlsm-hosts" value="58" />
+            </div>
+          </div>
+          <div class="grid-2 vlsm-row" style="margin-bottom: 0.75rem">
+            <div>
+              <label>Nama</label
+              ><input type="text" class="vlsm-name" value="HR" />
+            </div>
+            <div>
+              <label>Jumlah Host</label
+              ><input type="number" class="vlsm-hosts" value="25" />
+            </div>
+          </div>
+          <div class="grid-2 vlsm-row" style="margin-bottom: 0.75rem">
+            <div>
+              <label>Nama</label
+              ><input type="text" class="vlsm-name" value="IT" />
+            </div>
+            <div>
+              <label>Jumlah Host</label
+              ><input type="number" class="vlsm-hosts" value="6" />
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+          "
+        >
+          <button class="btn btn-ghost" onclick="addVlsmRow()">
+            + Tambah Baris
+          </button>
+          <button class="btn btn-green" onclick="calcVLSM()">
+            Hitung VLSM →
+          </button>
+        </div>
+      </div>
+
+      <div id="vlsm-result" style="display: none">
+        <div class="card">
+          <h3>Hasil Alokasi VLSM</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nama</th>
+                  <th>Diminta</th>
+                  <th>Tersedia</th>
+                  <th>Network</th>
+                  <th>CIDR</th>
+                  <th>Host Pertama</th>
+                  <th>Host Terakhir</th>
+                  <th>Broadcast</th>
+                </tr>
+              </thead>
+              <tbody id="vlsm-table"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card card-blue">
+          <h3>Visualisasi Address Space</h3>
+          <div id="vlsm-visual" style="margin-top: 0.5rem"></div>
+        </div>
+      </div>
+
+      <!-- CARA MANUAL TAB 3 -->
+      <button class="manual-toggle" onclick="toggleManual('m3')">
+        <span class="manual-toggle-icon"></span>
+        <span class="manual-toggle-label">Cara Menghitung Manual VLSM</span>
+        <span class="manual-toggle-arrow" id="arr-m3">▼</span>
+      </button>
+      <div class="manual-panel" id="m3">
+        <h2 style="color: #9b7fe8; margin-bottom: 1rem">Cara Manual VLSM</h2>
+        <p>
+          Contoh: Network
+          <span style="color: var(--accent); font-family: monospace"
+            >192.168.10.0/24</span
+          >
+          untuk Sales(120), Accounting(58), HR(25), IT(6).
+        </p>
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num purple">1</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Urutkan kebutuhan dari TERBESAR ke terkecil.</strong
+                >
+                Ini penting agar tidak ada gap yang sia-sia.
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2;
+                "
+              >
+                1. Sales &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ 120 host<br />
+                2. Accounting → 58 host<br />
+                3. HR &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ 25 host<br />
+                4. IT &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ 6 host
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">2</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Untuk setiap departemen, cari CIDR yang cukup.</strong
+                >
+                Rumus: cari n terkecil sehingga 2ⁿ − 2 ≥ kebutuhan host.
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.2;
+                "
+              >
+                Sales 120: 2⁷=128, 128−2=<span style="color: var(--accent2)"
+                  >126</span
+                >
+                ≥ 120 ✓ → CIDR = 32−7 =
+                <span style="color: var(--accent)">/25</span> (block 128)<br />
+                Accounting 58: 2⁶=64, 64−2=<span style="color: var(--accent2)"
+                  >62</span
+                >
+                ≥ 58 ✓ → CIDR = 32−6 =
+                <span style="color: var(--accent)">/26</span> (block 64)<br />
+                HR 25: 2⁵=32, 32−2=<span style="color: var(--accent2)">30</span>
+                ≥ 25 ✓ → CIDR = 32−5 =
+                <span style="color: var(--accent)">/27</span> (block 32)<br />
+                IT 6: 2³=8, 8−2=<span style="color: var(--accent2)">6</span> ≥ 6
+                ✓ → CIDR = 32−3 =
+                <span style="color: var(--accent)">/29</span> (block 8)
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">3</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Alokasikan address mulai dari Network asal, satu per
+                  satu.</strong
+                >
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.2;
+                "
+              >
+                Sales: mulai di
+                <span style="color: var(--accent)">192.168.10.0/25</span><br />
+                &nbsp;&nbsp;→ block 128, habis di .127 (broadcast)<br />
+                &nbsp;&nbsp;→ host: .1 s/d .126<br /><br />
+                Accounting: lanjut di
+                <span style="color: var(--accent)">192.168.10.128/26</span
+                ><br />
+                &nbsp;&nbsp;→ block 64, habis di .191 (broadcast)<br />
+                &nbsp;&nbsp;→ host: .129 s/d .190<br /><br />
+                HR: lanjut di
+                <span style="color: var(--accent)">192.168.10.192/27</span
+                ><br />
+                &nbsp;&nbsp;→ block 32, habis di .223 (broadcast)<br />
+                &nbsp;&nbsp;→ host: .193 s/d .222<br /><br />
+                IT: lanjut di
+                <span style="color: var(--accent)">192.168.10.224/29</span
+                ><br />
+                &nbsp;&nbsp;→ block 8, habis di .231 (broadcast)<br />
+                &nbsp;&nbsp;→ host: .225 s/d .230
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            background: rgba(155, 127, 232, 0.06);
+            border: 1px solid rgba(155, 127, 232, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+          "
+        >
+          <div
+            style="
+              font-size: 12px;
+              font-weight: 600;
+              color: #9b7fe8;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Kunci VLSM:
+          </div>
+          <ul
+            style="
+              font-size: 12px;
+              color: var(--text2);
+              padding-left: 1.2rem;
+              line-height: 2;
+            "
+          >
+            <li>
+              Selalu mulai dari yang
+              <strong style="color: var(--text)">TERBESAR</strong> jangan
+              terbalik
+            </li>
+            <li>
+              Network berikutnya dimulai tepat setelah broadcast yang sebelumnya
+            </li>
+            <li>
+              Pilih block size terkecil yang masih cukup menampung host + 2
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 4: IPv6 ===== -->
+    <div class="section" id="s4">
+      <div class="section-title-row">
+        <div>
+          <h1>Subnetting IPv6</h1>
+          <p class="subtitle">
+            Lebih sederhana dari IPv4 (tidak ada kelas, tidak ada subnet mask)
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1.25rem">
+        <div class="stat-card">
+          <div class="stat-label">Panjang IPv6</div>
+          <div class="stat-value blue">128 bit</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Format</div>
+          <div class="stat-value orange" style="font-size: 14px">
+            8 blok hex
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Host per /64</div>
+          <div class="stat-value green" style="font-size: 14px">1.8 × 10¹⁹</div>
+        </div>
+      </div>
+
+      <div class="card card-blue">
+        <h3>Anatomi Alamat IPv6</h3>
+        <div
+          style="
+            font-family: &quot;JetBrains Mono&quot;, monospace;
+            font-size: 14px;
+            margin: 1rem 0;
+            word-break: break-all;
+            line-height: 2.5;
+          "
+        >
+          <span
+            style="
+              color: var(--accent);
+              background: rgba(91, 141, 238, 0.12);
+              padding: 2px 6px;
+              border-radius: 4px;
+            "
+            >2001:0db8:85a3:0001</span
+          ><span style="color: var(--text3)">:</span
+          ><span
+            style="
+              color: var(--accent2);
+              background: rgba(62, 207, 142, 0.12);
+              padding: 2px 6px;
+              border-radius: 4px;
+            "
+            >0000:8a2e:0370:7334</span
+          >
+        </div>
+        <div
+          style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem"
+        >
+          <span class="badge badge-blue">Blok 1–3 = Global Routing Prefix</span>
+          <span class="badge badge-orange">Blok 4 = Subnet ID</span>
+          <span class="badge badge-green">Blok 5–8 = Interface ID (Host)</span>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <h3>Subnet IPv6</h3>
+        <div class="grid-2">
+          <div>
+            <label>Site Prefix (contoh: 2001:db8:cafe)</label
+            ><input type="text" id="ipv6-prefix" value="2001:0db8:85a3" />
+          </div>
+          <div>
+            <label>Jumlah Subnet</label>
+            <select id="ipv6-num">
+              <option value="4">4 subnet</option>
+              <option value="8">8 subnet</option>
+              <option value="16">16 subnet</option>
+              <option value="256">256 subnet</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" onclick="calcIPv6()" style="margin-top: 0.75rem">
+          Generate →
+        </button>
+        <div id="ipv6-result" style="display: none; margin-top: 1rem">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Network Address</th>
+                  <th>Prefix</th>
+                  <th>Range Interface ID</th>
+                </tr>
+              </thead>
+              <tbody id="ipv6-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARA MANUAL TAB 4 -->
+      <button class="manual-toggle" onclick="toggleManual('m4')">
+        <span class="manual-toggle-icon"></span>
+        <span class="manual-toggle-label"
+          >Cara Membaca & Membuat Subnet IPv6 Manual</span
+        >
+        <span class="manual-toggle-arrow" id="arr-m4">▼</span>
+      </button>
+      <div class="manual-panel" id="m4">
+        <h2 style="color: #9b7fe8; margin-bottom: 1rem">Cara Manual IPv6</h2>
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num purple">1</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)">Baca format IPv6.</strong>
+                Ditulis dalam 8 blok, tiap blok 4 digit heksadesimal (0–9, a–f).
+                Dipisahkan tanda titik dua ( : ).
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 13px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.2;
+                "
+              >
+                <span style="color: var(--accent)">2001</span>:<span
+                  style="color: var(--accent)"
+                  >0db8</span
+                >:<span style="color: var(--accent)">85a3</span>:<span
+                  style="color: var(--accent3)"
+                  >0001</span
+                >:<span style="color: var(--accent2)">0000</span>:<span
+                  style="color: var(--accent2)"
+                  >8a2e</span
+                >:<span style="color: var(--accent2)">0370</span>:<span
+                  style="color: var(--accent2)"
+                  >7334</span
+                ><br />
+                [──── Global Routing Prefix ────][Sub][──────── Interface ID
+                ────────]
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">2</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Konversi hex ke desimal (jika perlu).</strong
+                >
+                Tiap digit hex = 4 bit. Nilai: 0–9 sama, a=10, b=11, c=12, d=13,
+                e=14, f=15.
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2;
+                "
+              >
+                Contoh: <span style="color: var(--accent)">0db8</span><br />
+                0×16³ + d×16² + b×16 + 8<br />
+                = 0 + 13×256 + 11×16 + 8<br />
+                = 0 + 3328 + 176 + 8 =
+                <span style="color: var(--accent); font-weight: 700">3512</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">3</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Membuat subnet baru: ubah blok ke-4 (Subnet ID).</strong
+                >
+                Cukup increment blok ke-4 untuk membuat subnet baru.
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.2;
+                "
+              >
+                Subnet 0: 2001:0db8:85a3:<span style="color: var(--accent3)"
+                  >0000</span
+                >::/64<br />
+                Subnet 1: 2001:0db8:85a3:<span style="color: var(--accent3)"
+                  >0001</span
+                >::/64<br />
+                Subnet 2: 2001:0db8:85a3:<span style="color: var(--accent3)"
+                  >0002</span
+                >::/64<br />
+                Subnet 3: 2001:0db8:85a3:<span style="color: var(--accent3)"
+                  >0003</span
+                >::/64<br />
+                ... dst hingga :ffff: (65536 subnet!)
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">4</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Aturan penyingkatan IPv6.</strong
+                >
+              </p>
+              <ul
+                style="
+                  font-size: 12px;
+                  color: var(--text2);
+                  padding-left: 1.2rem;
+                  line-height: 2;
+                "
+              >
+                <li>
+                  Angka 0 di depan blok bisa dihilangkan:
+                  <span style="color: var(--accent); font-family: monospace"
+                    >0001 → 1</span
+                  >
+                </li>
+                <li>
+                  Satu kelompok blok 0000 berurutan bisa diganti
+                  <span style="color: var(--accent); font-family: monospace"
+                    >::</span
+                  >
+                </li>
+                <li>
+                  Contoh:
+                  <span style="color: var(--text2); font-family: monospace"
+                    >2001:0db8:0000:0000:0000:0000:0000:0001</span
+                  >
+                  →
+                  <span style="color: var(--accent); font-family: monospace"
+                    >2001:db8::1</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            background: rgba(155, 127, 232, 0.06);
+            border: 1px solid rgba(155, 127, 232, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+          "
+        >
+          <div
+            style="
+              font-size: 12px;
+              font-weight: 600;
+              color: #9b7fe8;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Perbedaan utama IPv6 vs IPv4:
+          </div>
+          <ul
+            style="
+              font-size: 12px;
+              color: var(--text2);
+              padding-left: 1.2rem;
+              line-height: 2;
+            "
+          >
+            <li>Tidak ada kelas A/B/C — semua pakai prefix</li>
+            <li>Tidak ada subnet mask 255.x.x.x — cukup tulis /64 atau /48</li>
+            <li>Tidak ada NAT — setiap device bisa punya IP publik global</li>
+            <li>
+              Satu subnet /64 sudah menampung lebih dari 18 kuadriliun host
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Perbandingan IPv4 vs IPv6</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek</th>
+                <th>IPv4</th>
+                <th>IPv6</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Panjang</td>
+                <td class="hl">32 bit</td>
+                <td class="hl-green">128 bit</td>
+              </tr>
+              <tr>
+                <td>Subnet Mask</td>
+                <td class="hl">255.255.255.0</td>
+                <td class="hl-green">Tidak ada (/64 prefix)</td>
+              </tr>
+              <tr>
+                <td>Kelas A/B/C</td>
+                <td class="hl">Ada</td>
+                <td class="hl-green">Tidak ada</td>
+              </tr>
+              <tr>
+                <td>Broadcast</td>
+                <td class="hl">Ada</td>
+                <td class="hl-green">Diganti Multicast</td>
+              </tr>
+              <tr>
+                <td>NAT</td>
+                <td class="hl">Sering dipakai</td>
+                <td class="hl-green">Tidak perlu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 5: VLAN ===== -->
+    <div class="section" id="s5">
+      <div class="section-title-row">
+        <div>
+          <h1>VLAN (Virtual Local Area Network)</h1>
+          <p class="subtitle">
+            Segmentasi logis di dalam switch. Kalau subnetting berada di Layer 3
+            (IP/Network), kalau VLAN berada di Layer 2 (Switch/Data Link)
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1.25rem">
+        <div class="stat-card">
+          <div class="stat-label">Standar IEEE</div>
+          <div class="stat-value blue" style="font-size: 18px">802.1Q</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Dibutuhkan</div>
+          <div class="stat-value orange" style="font-size: 13px">
+            Managed Switch
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tag Size</div>
+          <div class="stat-value green">4 byte</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Jenis-Jenis VLAN</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis</th>
+                <th>Deskripsi</th>
+                <th>Contoh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-blue">Default</span></td>
+                <td
+                  style="
+                    font-family: &quot;Sora&quot;, sans-serif;
+                    font-size: 12px;
+                    color: var(--text2);
+                  "
+                >
+                  Semua port awalnya masuk VLAN ini (VLAN 1)
+                </td>
+                <td class="hl">VLAN 1</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-green">Data</span></td>
+                <td
+                  style="
+                    font-family: &quot;Sora&quot;, sans-serif;
+                    font-size: 12px;
+                    color: var(--text2);
+                  "
+                >
+                  Traffic pengguna normal: email, browsing, dll
+                </td>
+                <td class="hl-green">VLAN 10, 20</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-orange">Management</span></td>
+                <td
+                  style="
+                    font-family: &quot;Sora&quot;, sans-serif;
+                    font-size: 12px;
+                    color: var(--text2);
+                  "
+                >
+                  Akses admin ke switch (CLI/GUI)
+                </td>
+                <td class="hl-orange">VLAN 99</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-blue">Voice</span></td>
+                <td
+                  style="
+                    font-family: &quot;Sora&quot;, sans-serif;
+                    font-size: 12px;
+                    color: var(--text2);
+                  "
+                >
+                  Khusus VoIP, perlu QoS prioritas tinggi
+                </td>
+                <td class="hl">VLAN 150</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-red">Native</span></td>
+                <td
+                  style="
+                    font-family: &quot;Sora&quot;, sans-serif;
+                    font-size: 12px;
+                    color: var(--text2);
+                  "
+                >
+                  Menerima frame tidak bertag, risiko hopping!
+                </td>
+                <td style="color: var(--accent4); font-weight: 600">
+                  VLAN 1 (ubah!)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-blue">
+          <h3>Access Port vs Trunk Port</h3>
+          <div
+            style="
+              padding: 0.7rem;
+              background: rgba(91, 141, 238, 0.08);
+              border-radius: 8px;
+              margin-bottom: 0.5rem;
+            "
+          >
+            <div
+              style="
+                font-weight: 600;
+                font-size: 13px;
+                color: var(--accent);
+                margin-bottom: 2px;
+              "
+            >
+              Access Port
+            </div>
+            <div style="font-size: 12px; color: var(--text2)">
+              Untuk satu perangkat endpoint. Hanya membawa 1 VLAN. Tidak ada tag
+              di frame. Fungsi: Menghubungkan switch ke perangkat yang tidak
+              paham VLAN (PC, laptop, printer, CCTV, Access Point, dll).
+            </div>
+          </div>
+          <div
+            style="
+              padding: 0.7rem;
+              background: rgba(62, 207, 142, 0.08);
+              border-radius: 8px;
+            "
+          >
+            <div
+              style="
+                font-weight: 600;
+                font-size: 13px;
+                color: var(--accent2);
+                margin-bottom: 2px;
+              "
+            >
+              Trunk Port
+            </div>
+            <div style="font-size: 12px; color: var(--text2)">
+              Membawa banyak VLAN. Frame diberi tag 802.1Q. Fungsi:
+              Menghubungkan switch ke switch, switch ke router, atau switch ke
+              server virtualisasi. VLAN: Bisa membawa banyak VLAN sekaligus
+              lewat 1 kabel fisik.
+            </div>
+          </div>
+        </div>
+        <div class="card card-red">
+          <h3>VLAN Hopping</h3>
+          <div
+            style="
+              font-size: 12px;
+              color: var(--text2);
+              line-height: 1.8;
+              margin-bottom: 0.75rem;
+            "
+          >
+            <strong style="color: var(--accent4)">Double Tagging:</strong>
+            Hacker tumpuk 2 tag VLAN. Switch cabut tag luar, tag dalam mengarah
+            ke VLAN terlarang.<br /><br />
+            <strong style="color: var(--accent4)">Switch Spoofing:</strong>
+            Hacker pura-pura jadi switch dan buat trunk ke switch asli.
+          </div>
+          <div
+            style="
+              font-size: 12px;
+              font-weight: 600;
+              color: var(--accent2);
+              margin-bottom: 0.4rem;
+            "
+          >
+            Pencegahan:
+          </div>
+          <ul
+            style="
+              font-size: 12px;
+              color: var(--text2);
+              padding-left: 1.2rem;
+              line-height: 1.9;
+            "
+          >
+            <li>Ubah Native VLAN dari VLAN 1</li>
+            <li>Matikan auto-trunking</li>
+            <li>Semua port pakai access mode kecuali trunk</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CARA MANUAL TAB 5 -->
+      <button class="manual-toggle" onclick="toggleManual('m5')">
+        <span class="manual-toggle-icon"></span>
+        <span class="manual-toggle-label"
+          >Cara Kerja 802.1Q Tag & Proses VLAN Manual</span
+        >
+        <span class="manual-toggle-arrow" id="arr-m5">▼</span>
+      </button>
+      <div class="manual-panel" id="m5">
+        <h2 style="color: #9b7fe8; margin-bottom: 1rem">
+          Cara Kerja VLAN Secara Konseptual
+        </h2>
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num purple">1</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Bagaimana switch memberi tag 802.1Q.</strong
+                >
+                Ketika frame masuk melalui Access Port, switch menyisipkan tag 4
+                byte ke dalam frame Ethernet sebelum meneruskannya.
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 11px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.2;
+                  overflow-x: auto;
+                  white-space: nowrap;
+                "
+              >
+                Frame normal: [Dst MAC][Src MAC][Type][Data][FCS]<br />
+                Frame tagged: [Dst MAC][Src MAC]<span
+                  style="color: var(--accent3)"
+                  >[TPID 0x8100][TCI: Prio+VLAN ID]</span
+                >[Type][Data][FCS]<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                  style="color: var(--accent3)"
+                  >↑ 4 byte tag yang disisipkan</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">2</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Isi tag 802.1Q (4 byte = 32 bit):</strong
+                >
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.2;
+                "
+              >
+                Byte 1–2: TPID =
+                <span style="color: var(--accent)">0x8100</span> (penanda ini
+                adalah frame VLAN)<br />
+                Byte 3: 3 bit Priority (QoS) + 1 bit DEI<br />
+                Byte 3–4:
+                <span style="color: var(--accent3)">12 bit VLAN ID</span> → bisa
+                0–4094 VLAN berbeda
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">3</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Alur frame dari PC-A (VLAN 10) ke PC-B (VLAN 10) di switch
+                  berbeda:</strong
+                >
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.5;
+                "
+              >
+                PC-A →
+                <span style="color: var(--accent)">Access Port</span> Switch-1
+                (port 1, VLAN 10)<br />
+                &nbsp;&nbsp;Switch-1
+                <span style="color: var(--accent3)">tambah tag VLAN 10</span> ke
+                frame<br />
+                &nbsp;&nbsp;→ keluar melalui
+                <span style="color: var(--accent2)">Trunk Port</span> ke
+                Switch-2<br />
+                &nbsp;&nbsp;→ Switch-2 baca tag, tahu ini VLAN 10<br />
+                &nbsp;&nbsp;→
+                <span style="color: var(--accent3)">cabut tag</span>, forward ke
+                port PC-B (VLAN 10)<br />
+                PC-B menerima frame (tanpa tag)
+              </div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num purple">4</div>
+            <div class="step-body">
+              <p>
+                <strong style="color: var(--text)"
+                  >Untuk komunikasi antar VLAN (VLAN 10 ke VLAN 20):</strong
+                >
+                frame HARUS melewati router atau Layer 3 switch. Switch biasa
+                tidak bisa meneruskan antar VLAN.
+              </p>
+              <div
+                style="
+                  font-family: monospace;
+                  font-size: 12px;
+                  color: var(--text2);
+                  background: var(--bg);
+                  padding: 0.75rem;
+                  border-radius: 6px;
+                  line-height: 2.2;
+                "
+              >
+                PC (VLAN 10) → Switch → Router (melepas/ganti tag) → Switch → PC
+                (VLAN 20)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <h3>Simulasi: Konfigurasi Port Switch</h3>
+        <p>Tentukan tipe setiap port (Access atau Trunk):</p>
+        <div
+          id="vlan-sim"
+          style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem"
+        ></div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 6: TABEL HAFALAN ===== -->
+    <div class="section" id="s6">
+      <div class="section-title-row">
+        <div>
+          <h1>Notes</h1>
+        </div>
+      </div>
+
+      <div class="card card-blue" style="margin-top: 1.25rem">
+        <div class="mem-table-header">
+          <h3 style="margin-bottom: 0">Default Subnet Mask (A/B/C)</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kelas</th>
+                <th>Range IP</th>
+                <th>Subnet Mask</th>
+                <th>CIDR</th>
+                <th>Max Host/Network</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">A</td>
+                <td>1.x – 126.x</td>
+                <td>255.0.0.0</td>
+                <td class="hl">/8</td>
+                <td class="hl-green">16,777,214</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl-orange">B</td>
+                <td>128.x – 191.x</td>
+                <td>255.255.0.0</td>
+                <td class="hl">/16</td>
+                <td class="hl-green">65,534</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl-green">C</td>
+                <td>192.x – 223.x</td>
+                <td>255.255.255.0</td>
+                <td class="hl">/24</td>
+                <td class="hl-green">254</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-orange">
+        <div class="mem-table-header">
+          <h3 style="margin-bottom: 0">Tabel CIDR ke Biner Subnet Mask</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>CIDR</th>
+                <th>Biner Subnet Mask</th>
+                <th>Desimal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/8</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)">11111111</span>.<span
+                    style="color: var(--text3)"
+                    >00000000.00000000.00000000</span
+                  >
+                </td>
+                <td class="hl-green">255.0.0.0</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/16</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)">11111111.11111111</span
+                  >.<span style="color: var(--text3)">00000000.00000000</span>
+                </td>
+                <td class="hl-green">255.255.0.0</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/24</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)"
+                    >11111111.11111111.11111111</span
+                  >.<span style="color: var(--text3)">00000000</span>
+                </td>
+                <td class="hl-green">255.255.255.0</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/25</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)"
+                    >11111111.11111111.11111111.1</span
+                  ><span style="color: var(--text3)">0000000</span>
+                </td>
+                <td class="hl-green">255.255.255.128</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/26</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)"
+                    >11111111.11111111.11111111.11</span
+                  ><span style="color: var(--text3)">000000</span>
+                </td>
+                <td class="hl-green">255.255.255.192</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/27</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)"
+                    >11111111.11111111.11111111.111</span
+                  ><span style="color: var(--text3)">00000</span>
+                </td>
+                <td class="hl-green">255.255.255.224</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/28</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)"
+                    >11111111.11111111.11111111.1111</span
+                  ><span style="color: var(--text3)">0000</span>
+                </td>
+                <td class="hl-green">255.255.255.240</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/29</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)"
+                    >11111111.11111111.11111111.11111</span
+                  ><span style="color: var(--text3)">000</span>
+                </td>
+                <td class="hl-green">255.255.255.248</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer">
+                <td class="hl">/30</td>
+                <td
+                  style="
+                    font-family: monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--accent)"
+                    >11111111.11111111.11111111.111111</span
+                  ><span style="color: var(--text3)">00</span>
+                </td>
+                <td class="hl-green">255.255.255.252</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 0.75rem; font-size: 12px">
+          Bit
+          <span
+            style="
+              color: var(--accent);
+              font-family: monospace;
+              font-weight: 700;
+            "
+            >biru = Network (1)</span
+          >,
+          <span style="color: var(--text3); font-family: monospace"
+            >abu = Host (0)</span
+          >. Jumlah bit biru = angka CIDR.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="mem-table-header">
+          <h3 style="margin-bottom: 0">Subnet Class C (/25–/30)</h3>
+          <div style="display: flex; gap: 0.5rem">
+            <button
+              class="btn btn-ghost"
+              style="padding: 0.3rem 0.7rem; font-size: 11px"
+              onclick="filterST('all')"
+            >
+              Semua</button
+            ><button
+              class="btn btn-ghost"
+              style="padding: 0.3rem 0.7rem; font-size: 11px"
+              onclick="filterST('small')"
+            >
+              Host &lt;10
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="subnet-c-table">
+            <thead>
+              <tr>
+                <th>CIDR</th>
+                <th>Subnet Mask</th>
+                <th>Bit Pinjam</th>
+                <th>Jml Subnet</th>
+                <th>Host/Subnet</th>
+                <th>Block Size</th>
+                <th>Kegunaan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                onclick="hlRow(this)"
+                style="cursor: pointer"
+                data-hosts="126"
+              >
+                <td class="hl">/25</td>
+                <td>255.255.255.128</td>
+                <td>1</td>
+                <td>2</td>
+                <td class="hl-green">126</td>
+                <td class="hl-orange">128</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Network besar
+                </td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer" data-hosts="62">
+                <td class="hl">/26</td>
+                <td>255.255.255.192</td>
+                <td>2</td>
+                <td>4</td>
+                <td class="hl-green">62</td>
+                <td class="hl-orange">64</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Departemen besar
+                </td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer" data-hosts="30">
+                <td class="hl">/27</td>
+                <td>255.255.255.224</td>
+                <td>3</td>
+                <td>8</td>
+                <td class="hl-green">30</td>
+                <td class="hl-orange">32</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Departemen kecil
+                </td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer" data-hosts="14">
+                <td class="hl">/28</td>
+                <td>255.255.255.240</td>
+                <td>4</td>
+                <td>16</td>
+                <td class="hl-green">14</td>
+                <td class="hl-orange">16</td>
+                <td style="font-size: 11px; color: var(--text2)">Tim kecil</td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer" data-hosts="6">
+                <td class="hl">/29</td>
+                <td>255.255.255.248</td>
+                <td>5</td>
+                <td>32</td>
+                <td class="hl-green">6</td>
+                <td class="hl-orange">8</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Grup kecil / WAN
+                </td>
+              </tr>
+              <tr onclick="hlRow(this)" style="cursor: pointer" data-hosts="2">
+                <td class="hl">/30</td>
+                <td>255.255.255.252</td>
+                <td>6</td>
+                <td>64</td>
+                <td class="hl-green">2</td>
+                <td class="hl-orange">4</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Point-to-point link
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 0.75rem; font-size: 12px">
+          Block Size = 256 − nilai oktet terakhir subnet mask. Contoh: 256 − 192
+          = 64
+        </p>
+      </div>
+
+      <div class="card card-green">
+        <h3>Power of 2</h3>
+        <div
+          style="display: flex; gap: 5px; flex-wrap: wrap; margin-top: 0.5rem"
+        >
+          <div class="stat-card" style="min-width: 55px; padding: 0.5rem">
+            <div class="stat-label" style="font-size: 9px">2¹</div>
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--accent2);
+                font-family: monospace;
+              "
+            >
+              2
+            </div>
+          </div>
+          <div class="stat-card" style="min-width: 55px; padding: 0.5rem">
+            <div class="stat-label" style="font-size: 9px">2²</div>
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--accent2);
+                font-family: monospace;
+              "
+            >
+              4
+            </div>
+          </div>
+          <div class="stat-card" style="min-width: 55px; padding: 0.5rem">
+            <div class="stat-label" style="font-size: 9px">2³</div>
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--accent2);
+                font-family: monospace;
+              "
+            >
+              8
+            </div>
+          </div>
+          <div class="stat-card" style="min-width: 55px; padding: 0.5rem">
+            <div class="stat-label" style="font-size: 9px">2⁴</div>
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--accent2);
+                font-family: monospace;
+              "
+            >
+              16
+            </div>
+          </div>
+          <div class="stat-card" style="min-width: 55px; padding: 0.5rem">
+            <div class="stat-label" style="font-size: 9px">2⁵</div>
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--accent2);
+                font-family: monospace;
+              "
+            >
+              32
+            </div>
+          </div>
+          <div class="stat-card" style="min-width: 55px; padding: 0.5rem">
+            <div class="stat-label" style="font-size: 9px">2⁶</div>
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--accent2);
+                font-family: monospace;
+              "
+            >
+              64
+            </div>
+          </div>
+          <div class="stat-card" style="min-width: 55px; padding: 0.5rem">
+            <div class="stat-label" style="font-size: 9px">2⁷</div>
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--accent2);
+                font-family: monospace;
+              "
+            >
+              128
+            </div>
+          </div>
+          <div class="stat-card" style="min-width: 55px; padding: 0.5rem">
+            <div class="stat-label" style="font-size: 9px">2⁸</div>
+            <div
+              style="
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--accent2);
+                font-family: monospace;
+              "
+            >
+              256
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>WAN Technology Cheat Sheet</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Teknologi</th>
+                <th>Layer OSI</th>
+                <th>Kecepatan</th>
+                <th>Media</th>
+                <th>Catatan Kunci</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hl">DSL (ADSL)</td>
+                <td>1</td>
+                <td>8 Mbps↓/1 Mbps↑</td>
+                <td>Tembaga</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Asimetris, pakai kabel telepon
+                </td>
+              </tr>
+              <tr>
+                <td class="hl">Cable</td>
+                <td>1</td>
+                <td>70 Mbps↓/7 Mbps↑</td>
+                <td>Coaxial+fiber</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  DOCSIS, berbagi bandwidth
+                </td>
+              </tr>
+              <tr>
+                <td class="hl">T1</td>
+                <td>1</td>
+                <td>1.544 Mbps</td>
+                <td>Tembaga/fiber</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  24 channel, dedicated
+                </td>
+              </tr>
+              <tr>
+                <td class="hl">T3</td>
+                <td>1</td>
+                <td>44.7 Mbps</td>
+                <td>Tembaga/fiber</td>
+                <td style="font-size: 11px; color: var(--text2)">28×T1</td>
+              </tr>
+              <tr>
+                <td class="hl">SONET</td>
+                <td>1</td>
+                <td>51 Mbps–40 Gbps</td>
+                <td>Fiber optik</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Self-healing, ISP besar
+                </td>
+              </tr>
+              <tr>
+                <td class="hl-orange">Frame Relay</td>
+                <td>2</td>
+                <td>Variabel</td>
+                <td>Berbagai</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  PVC, identifier DLCI
+                </td>
+              </tr>
+              <tr>
+                <td class="hl-orange">ATM</td>
+                <td>2</td>
+                <td>25–622 Mbps</td>
+                <td>Fiber/tembaga</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Cell 53 byte tetap, QoS
+                </td>
+              </tr>
+              <tr>
+                <td class="hl-orange">MPLS</td>
+                <td>2/3</td>
+                <td>Variabel</td>
+                <td>Berbagai</td>
+                <td style="font-size: 11px; color: var(--text2)">
+                  Label-based, ISP backbone
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showSection(id, btn) {
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        btn.classList.add("active");
+      }
+      function toggleManual(id) {
+        const p = document.getElementById(id);
+        const a = document.getElementById("arr-" + id);
+        p.classList.toggle("open");
+        a.classList.toggle("open");
+      }
+
+      /* ===== BINARY CONVERSION ===== */
+      function calcDec2Bin() {
+        let n = parseInt(document.getElementById("dec2bin-input").value) || 0;
+        n = Math.max(0, Math.min(255, n));
+        const bits = n.toString(2).padStart(8, "0");
+        document.getElementById("dec2bin-result").textContent = bits;
+        const vals = [128, 64, 32, 16, 8, 4, 2, 1];
+        let rem = n,
+          steps = "";
+        vals.forEach((v, i) => {
+          if (rem >= v) {
+            steps += `${rem} ÷ ${v} = 1, sisa ${rem - v} → bit ${7 - i} = 1\n`;
+            rem -= v;
+          } else {
+            steps += `${rem} < ${v} → bit ${7 - i} = 0\n`;
+          }
+        });
+        document.getElementById("dec2bin-steps").textContent = steps;
+      }
+
+      let binBits = [0, 0, 0, 0, 0, 0, 0, 0];
+      function initBin2Dec() {
+        const row = document.getElementById("bin2dec-bits");
+        const pos = document.getElementById("bin2dec-pos");
+        row.innerHTML = "";
+        pos.innerHTML = "";
+        const vals = [128, 64, 32, 16, 8, 4, 2, 1];
+        binBits.forEach((b, i) => {
+          const btn = document.createElement("button");
+          btn.className = "bit-btn" + (b ? " on" : "");
+          btn.id = "bb" + i;
+          btn.textContent = b;
+          btn.onclick = () => {
+            binBits[i] = binBits[i] ? 0 : 1;
+            updateBin2Dec();
+          };
+          row.appendChild(btn);
+          const p = document.createElement("div");
+          p.className = "bit-pos";
+          p.textContent = vals[i];
+          pos.appendChild(p);
+        });
+        updateBin2Dec();
+      }
+      function updateBin2Dec() {
+        const vals = [128, 64, 32, 16, 8, 4, 2, 1];
+        let total = 0,
+          parts = [];
+        binBits.forEach((b, i) => {
+          const el = document.getElementById("bb" + i);
+          if (el) {
+            el.className = "bit-btn" + (b ? " on" : "");
+            el.textContent = b;
+          }
+          if (b) {
+            total += vals[i];
+            parts.push(vals[i]);
+          }
+        });
+        document.getElementById("bin2dec-result").textContent = total;
+        document.getElementById("bin2dec-formula").textContent = parts.length
+          ? parts.join(" + ") + " = " + total
+          : "(semua bit = 0)";
+      }
+      function setBits(arr) {
+        binBits = [...arr];
+        updateBin2Dec();
+      }
+
+      function updateAND() {
+        const ip = parseInt(document.getElementById("and-ip").value) || 0;
+        const mask = parseInt(document.getElementById("and-mask").value) || 0;
+        const result = ip & mask;
+        const ipB = ip.toString(2).padStart(8, "0");
+        const maskB = mask.toString(2).padStart(8, "0");
+        const resB = result.toString(2).padStart(8, "0");
+        let html = "";
+        const makeRow = (label, bits, colorFn) => {
+          let r = `<div class="op-row"><span style="min-width:55px;font-size:11px;color:var(--text3)">${label}</span>`;
+          bits.split("").forEach((b) => {
+            const cls = colorFn(b);
+            r += `<div class="op-bit ${cls}">${b}</div>`;
+          });
+          r += "</div>";
+          return r;
+        };
+        html += makeRow("IP (" + ip + "):", ipB, (b) =>
+          b === "1" ? "op-1" : "op-0",
+        );
+        html += `<div style="font-size:11px;color:var(--text3);padding-left:55px;margin:.1rem 0">AND ─────────────────────</div>`;
+        html += makeRow("Mask (" + mask + "):", maskB, (b) =>
+          b === "1" ? "op-1" : "op-0",
+        );
+        html += `<div style="font-size:11px;color:var(--text3);padding-left:55px;margin:.1rem 0">= ──────────────────────</div>`;
+        html += makeRow("Hasil (" + result + "):", resB, () => "op-result");
+        document.getElementById("and-demo").innerHTML = html;
+      }
+
+      function calcIPFull() {
+        const ip = document.getElementById("ipfull-input").value.trim();
+        const parts = ip.split(".");
+        if (
+          parts.length !== 4 ||
+          parts.some((p) => isNaN(p) || p < 0 || p > 255)
+        ) {
+          document.getElementById("ipfull-result").innerHTML =
+            '<p style="color:var(--accent4)">Format IP tidak valid</p>';
+          return;
+        }
+        let html = "";
+        parts.forEach((p, i) => {
+          const n = parseInt(p);
+          const vals = [128, 64, 32, 16, 8, 4, 2, 1];
+          const bits = n.toString(2).padStart(8, "0");
+          let rem = n,
+            calc = "";
+          vals.forEach((v, j) => {
+            if (rem >= v) {
+              calc += `<span style="color:var(--accent);font-weight:700">1</span>(${v})`;
+              rem -= v;
+            } else {
+              calc += `<span style="color:var(--text3)">0</span>`;
+            }
+            if (j < 7) calc += " ";
+          });
+          html += `<div style="display:flex;align-items:center;gap:12px;margin-bottom:.5rem;flex-wrap:wrap">
+      <span style="font-family:monospace;font-size:13px;color:var(--accent);min-width:30px">${p}</span>
+      <span style="color:var(--text3);font-size:12px">→</span>
+      <span style="font-family:monospace;font-size:12px;color:var(--text2)">${calc}</span>
+      <span style="color:var(--text3);font-size:12px">=</span>
+      <span style="font-family:monospace;font-size:14px;font-weight:700;color:var(--accent2)">${bits}</span>
+      ${i < 3 ? '<span style="color:var(--text3)">.</span>' : ""}
+    </div>`;
+        });
+        html += `<div style="font-size:12px;color:var(--text3);margin-top:.75rem;font-family:monospace">Lengkap: <span style="color:var(--accent)">${parts.map((p) => parseInt(p).toString(2).padStart(8, "0")).join(".")}</span></div>`;
+        document.getElementById("ipfull-result").innerHTML = html;
+      }
+
+      /* ===== IP & SUBNET MASK ===== */
+      function ipToNum(ip) {
+        return ip.split(".").reduce((a, o) => (a << 8) | parseInt(o), 0) >>> 0;
+      }
+      function numToIp(n) {
+        return [
+          (n >>> 24) & 255,
+          (n >>> 16) & 255,
+          (n >>> 8) & 255,
+          n & 255,
+        ].join(".");
+      }
+      function ipToBinary(ip) {
+        return ip
+          .split(".")
+          .map((o) => parseInt(o).toString(2).padStart(8, "0"));
+      }
+
+      function updateBinary() {
+        const ip = document.getElementById("ip-input").value.trim();
+        const cidr = parseInt(document.getElementById("mask-select").value);
+        const parts = ip.split(".");
+        if (
+          parts.length !== 4 ||
+          parts.some((p) => isNaN(p) || p < 0 || p > 255)
+        )
+          return;
+        const maskNum = cidr === 32 ? 0xffffffff : ~(0xffffffff >>> cidr) >>> 0;
+        const ipNum = ipToNum(ip);
+        const netNum = (ipNum & maskNum) >>> 0;
+        const bcNum = (netNum | (~maskNum >>> 0)) >>> 0;
+        const hostCount = Math.pow(2, 32 - cidr) - 2;
+        const ipBits = ipToBinary(ip).join("");
+        const maskBits = "1".repeat(cidr) + "0".repeat(32 - cidr);
+        const renderBits = (bitsStr, containerId, isIp) => {
+          const c = document.getElementById(containerId);
+          c.innerHTML = "";
+          for (let oct = 0; oct < 4; oct++) {
+            const od = document.createElement("div");
+            od.className = "octet";
+            for (let b = 0; b < 8; b++) {
+              const bi = oct * 8 + b;
+              const bit = bitsStr[bi];
+              const d = document.createElement("div");
+              d.className = "bit";
+              if (isIp) {
+                d.className +=
+                  bi < cidr
+                    ? bit === "1"
+                      ? " bit-1-net"
+                      : " bit-0-net"
+                    : bit === "1"
+                      ? " bit-1-host"
+                      : " bit-0-host";
+              } else {
+                d.className += bit === "1" ? " bit-1-net" : " bit-0-net";
+              }
+              d.textContent = bit;
+              od.appendChild(d);
+            }
+            c.appendChild(od);
+            if (oct < 3) {
+              const s = document.createElement("span");
+              s.className = "octet-sep";
+              s.textContent = ".";
+              c.appendChild(s);
+            }
+          }
+        };
+        renderBits(ipBits, "ip-binary", true);
+        renderBits(maskBits, "mask-binary", false);
+        document.getElementById("result-network").textContent = numToIp(netNum);
+        document.getElementById("result-broadcast").textContent =
+          numToIp(bcNum);
+        document.getElementById("result-first").textContent = numToIp(
+          netNum + 1,
+        );
+        document.getElementById("result-last").textContent = numToIp(bcNum - 1);
+        document.getElementById("result-detail").innerHTML = `
+    <div class="result-row"><span class="result-key">IP / CIDR</span><span class="result-val accent">${ip} /${cidr}</span></div>
+    <div class="result-row"><span class="result-key">Subnet Mask</span><span class="result-val">${numToIp(maskNum)}</span></div>
+    <div class="result-row"><span class="result-key">Network ID</span><span class="result-val accent">${numToIp(netNum)}</span></div>
+    <div class="result-row"><span class="result-key">Host Pertama</span><span class="result-val green">${numToIp(netNum + 1)}</span></div>
+    <div class="result-row"><span class="result-key">Host Terakhir</span><span class="result-val green">${numToIp(bcNum - 1)}</span></div>
+    <div class="result-row"><span class="result-key">Broadcast</span><span class="result-val orange">${numToIp(bcNum)}</span></div>
+    <div class="result-row"><span class="result-key">Jumlah Host</span><span class="result-val green">${hostCount > 0 ? hostCount.toLocaleString() : "0"}</span></div>`;
+      }
+
+      /* ===== SUBNET CALC ===== */
+      function calcSubnets() {
+        const netStr = document.getElementById("net-input").value.trim();
+        const origCidr = parseInt(document.getElementById("orig-cidr").value);
+        const numSubnets = parseInt(
+          document.getElementById("num-subnets").value,
+        );
+        const bitsNeeded = Math.ceil(Math.log2(numSubnets));
+        const newCidr = origCidr + bitsNeeded;
+        const maskNum = ~(0xffffffff >>> newCidr) >>> 0;
+        const blockSize = Math.pow(2, 32 - newCidr);
+        const hostsPerSubnet = blockSize - 2;
+        const networkBase = ipToNum(netStr);
+        document.getElementById("subnet-steps").innerHTML = `
+    <div class="step-item"><div class="step-num orange">1</div><div class="step-body"><p>Butuh <strong style="color:var(--accent3)">${numSubnets} subnet</strong> → pinjam <strong style="color:var(--accent)">${bitsNeeded} bit</strong> (karena 2^${bitsNeeded}=${Math.pow(2, bitsNeeded)} ≥ ${numSubnets})</p></div></div>
+    <div class="step-item"><div class="step-num orange">2</div><div class="step-body"><p>CIDR baru: /${origCidr} + ${bitsNeeded} = <strong style="color:var(--accent)">/${newCidr}</strong> → Subnet Mask: <strong style="color:var(--accent)">${numToIp(maskNum)}</strong></p></div></div>
+    <div class="step-item"><div class="step-num orange">3</div><div class="step-body"><p>Block Size = 2^(32−${newCidr}) = <strong style="color:var(--accent3)">${blockSize}</strong> → Host/subnet = ${blockSize}−2 = <strong style="color:var(--accent2)">${hostsPerSubnet}</strong></p></div></div>
+    <div class="step-item"><div class="step-num orange">4</div><div class="step-body"><p>Daftar subnet (setiap subnet = Network sebelumnya + ${blockSize}):</p></div></div>`;
+        const tbody = document.getElementById("subnet-table");
+        tbody.innerHTML = "";
+        for (let i = 0; i < numSubnets; i++) {
+          const sb = (networkBase + i * blockSize) >>> 0;
+          const bc = (sb + blockSize - 1) >>> 0;
+          tbody.innerHTML += `<tr><td>${i + 1}</td><td class="hl">${numToIp(sb)}</td><td class="hl">/${newCidr}</td><td class="hl-green">${numToIp(sb + 1)}</td><td class="hl-green">${numToIp(bc - 1)}</td><td class="hl-orange">${numToIp(bc)}</td><td class="hl-green">${hostsPerSubnet}</td></tr>`;
+        }
+        document.getElementById("subnet-result").style.display = "block";
+      }
+
+      /* ===== VLSM ===== */
+      function addVlsmRow() {
+        const row = document.createElement("div");
+        row.className = "grid-2 vlsm-row";
+        row.style.marginBottom = ".75rem";
+        row.innerHTML = `<div><label>Nama</label><input type="text" class="vlsm-name" placeholder="Departemen"></div><div><label>Jumlah Host</label><input type="number" class="vlsm-hosts" placeholder="10"></div>`;
+        document.getElementById("vlsm-rows").appendChild(row);
+      }
+      function calcVLSM() {
+        const netStr = document.getElementById("vlsm-net").value.trim();
+        const cidr = parseInt(document.getElementById("vlsm-cidr").value);
+        const names = [...document.querySelectorAll(".vlsm-name")].map(
+          (e) => e.value || "Unnamed",
+        );
+        const hosts = [...document.querySelectorAll(".vlsm-hosts")].map(
+          (e) => parseInt(e.value) || 0,
+        );
+        let depts = names
+          .map((n, i) => ({ name: n, hosts: hosts[i] }))
+          .filter((d) => d.hosts > 0);
+        depts.sort((a, b) => b.hosts - a.hosts);
+        let currentBase = ipToNum(netStr);
+        const totalAvail = Math.pow(2, 32 - cidr);
+        const tbody = document.getElementById("vlsm-table");
+        tbody.innerHTML = "";
+        const visual = document.getElementById("vlsm-visual");
+        visual.innerHTML = "";
+        const colors = [
+          "var(--accent)",
+          "var(--accent2)",
+          "var(--accent3)",
+          "var(--accent4)",
+          "#9b7fe8",
+          "#4ecdc4",
+        ];
+        let totalUsed = 0;
+        depts.forEach((dept, i) => {
+          const bitsNeeded = Math.ceil(Math.log2(dept.hosts + 2));
+          const subnetSize = Math.pow(2, bitsNeeded);
+          const subnetCidr = 32 - bitsNeeded;
+          const broadcast = (currentBase + subnetSize - 1) >>> 0;
+          const actualHosts = subnetSize - 2;
+          tbody.innerHTML += `<tr><td style="color:${colors[i % colors.length]};font-weight:600">${i + 1}</td><td style="color:${colors[i % colors.length]}">${dept.name}</td><td>${dept.hosts}</td><td class="hl-green">${actualHosts}</td><td class="hl">${numToIp(currentBase)}</td><td class="hl">/${subnetCidr}</td><td class="hl-green">${numToIp(currentBase + 1)}</td><td class="hl-green">${numToIp(broadcast - 1)}</td><td class="hl-orange">${numToIp(broadcast)}</td></tr>`;
+          const pct = ((subnetSize / totalAvail) * 100).toFixed(1);
+          visual.innerHTML += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="font-size:11px;color:var(--text2);min-width:85px;font-family:monospace">${dept.name}</div><div style="flex:1;background:var(--surface2);border-radius:4px;height:20px;overflow:hidden"><div style="width:${pct}%;background:${colors[i % colors.length]};height:100%;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff">${pct}%</div></div><div style="font-size:10px;color:var(--text3);min-width:70px">/${subnetCidr} (${actualHosts}h)</div></div>`;
+          totalUsed += subnetSize;
+          currentBase = (broadcast + 1) >>> 0;
+        });
+        const rem = totalAvail - totalUsed;
+        if (rem > 0)
+          visual.innerHTML += `<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div style="font-size:11px;color:var(--text3);min-width:85px">Sisa</div><div style="flex:1;background:var(--surface2);border-radius:4px;height:20px;overflow:hidden"><div style="width:${((rem / totalAvail) * 100).toFixed(1)}%;background:var(--text3);height:100%;border-radius:4px"></div></div><div style="font-size:10px;color:var(--text3);min-width:70px">${rem} addr</div></div>`;
+        document.getElementById("vlsm-result").style.display = "block";
+      }
+
+      /* ===== IPv6 ===== */
+      function calcIPv6() {
+        const prefix = document.getElementById("ipv6-prefix").value.trim();
+        const num = parseInt(document.getElementById("ipv6-num").value);
+        const tbody = document.getElementById("ipv6-table");
+        tbody.innerHTML = "";
+        for (let i = 0; i < num; i++) {
+          const sid = i.toString(16).padStart(4, "0");
+          tbody.innerHTML += `<tr><td>${i + 1}</td><td class="hl">${prefix}:${sid}::/64</td><td class="hl-green">/64</td><td style="color:var(--text2)">${prefix}:${sid}::1 – ::ffff:ffff:ffff</td></tr>`;
+        }
+        document.getElementById("ipv6-result").style.display = "block";
+      }
+
+      /* ===== VLAN SIM ===== */
+      const vlanPorts = [
+        {
+          id: 1,
+          device: "PC-Sales",
+          correct: "access",
+          correctVlan: "VLAN 10",
+        },
+        {
+          id: 2,
+          device: "Uplink ke Switch-2",
+          correct: "trunk",
+          correctVlan: "Multi-VLAN",
+        },
+        {
+          id: 3,
+          device: "Printer-HR",
+          correct: "access",
+          correctVlan: "VLAN 20",
+        },
+        {
+          id: 4,
+          device: "VoIP Phone",
+          correct: "access",
+          correctVlan: "VLAN 150",
+        },
+        { id: 5, device: "PC-IT", correct: "access", correctVlan: "VLAN 99" },
+        {
+          id: 6,
+          device: "Uplink ke Router",
+          correct: "trunk",
+          correctVlan: "Multi-VLAN",
+        },
+      ];
+      function initVlanSim() {
+        const c = document.getElementById("vlan-sim");
+        c.innerHTML = "";
+        vlanPorts.forEach((p) => {
+          const card = document.createElement("div");
+          card.style.cssText =
+            "background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:5px;width:155px";
+          card.innerHTML = `<div style="font-size:12px;text-align:center;color:var(--text2)">${p.device}</div>
+      <div style="display:flex;gap:4px">
+        <button onclick="checkPort(${p.id},'access')" style="flex:1;background:rgba(91,141,238,.1);border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10px;font-weight:600;padding:3px;cursor:pointer">Access</button>
+        <button onclick="checkPort(${p.id},'trunk')" style="flex:1;background:rgba(62,207,142,.1);border:1px solid var(--accent2);border-radius:4px;color:var(--accent2);font-size:10px;font-weight:600;padding:3px;cursor:pointer">Trunk</button>
+      </div>
+      <div id="port-fb-${p.id}" style="font-size:10px;text-align:center;min-height:13px"></div>`;
+          c.appendChild(card);
+        });
+      }
+      function checkPort(id, choice) {
+        const port = vlanPorts.find((p) => p.id === id);
+        const fb = document.getElementById(`port-fb-${id}`);
+        fb.textContent =
+          choice === port.correct
+            ? `✓ ${port.correctVlan}`
+            : `✗ Harusnya ${port.correct}`;
+        fb.style.color =
+          choice === port.correct ? "var(--accent2)" : "var(--accent4)";
+      }
+
+      /* ===== TABLE HELPERS ===== */
+      function hlRow(row) {
+        const t = row.closest("table");
+        t.querySelectorAll("tr").forEach((r) =>
+          r.classList.remove("highlight-row"),
+        );
+        row.classList.toggle("highlight-row");
+      }
+      function filterST(type) {
+        document.querySelectorAll("#subnet-c-table tbody tr").forEach((r) => {
+          r.style.display =
+            type === "small" && parseInt(r.dataset.hosts) >= 10 ? "none" : "";
+        });
+      }
+
+      // Init
+      calcDec2Bin();
+      initBin2Dec();
+      updateAND();
+      calcIPFull();
+      updateBinary();
+      initVlanSim();
+    </script>
+    <footer
+      style="
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 1.25rem 2rem;
+        margin-top: 2rem;
+        text-align: center;
+      "
+    >
+      <p style="font-size: 12px; color: var(--text3); margin-bottom: 0">
+        Created by Sherly Santiadi 🌻
+      </p>
+    </footer>
+  </body>
+</html>
